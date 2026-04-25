@@ -10,14 +10,14 @@
     },
     {
       "name": "Events Check-in App",
-      "icon": "ic_launch_logo",
+      "icon": "ic_app_tigcal_apps_and_projects",
       "description": "A tool for checking in participants to an event based on a registration sheet. The app also includes a raffle page which can draw names from the list of checked in participants. This was originally developed for major events of GDG Philippines but it has been used in others' event as well.",
       "link": "",
       "isAndroid": false
     },
     {
       "name": "Exchange Gift Generator",
-      "icon": "ic_launch_logo",
+      "icon": "ic_app_tigcal_apps_and_projects",
       "description": "A simple exchange gift (Secret Santa) generator built using Google Forms/Spreadsheets and Apps Script.",
       "link": "",
       "isAndroid": false
