@@ -1,10 +1,10 @@
 package com.tigcal.apps
 
-import androidx.multidex.MultiDexApplication
+import android.app.Application
 import androidx.preference.PreferenceManager
 import com.tigcal.apps.util.ThemeHelper
 
-class TigcalApplication : MultiDexApplication() {
+class TigcalApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
