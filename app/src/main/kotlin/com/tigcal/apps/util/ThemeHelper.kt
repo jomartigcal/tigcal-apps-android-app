@@ -16,10 +16,10 @@ object ThemeHelper {
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> {
                         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
                     }
-                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP -> {
+
+                    else -> {
                         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_AUTO_BATTERY)
                     }
-                    else -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
                 }
             }
         }
