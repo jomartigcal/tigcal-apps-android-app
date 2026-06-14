@@ -1,15 +1,20 @@
 package com.tigcal.apps
 
 import android.app.Application
-import androidx.preference.PreferenceManager
+import com.tigcal.apps.data.SettingsRepository
 import com.tigcal.apps.util.ThemeHelper
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class TigcalApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val themePref = prefs.getString(getString(R.string.settings_theme_preference), null)
-        ThemeHelper.applyTheme(themePref)
+        val settingsRepository = SettingsRepository(this)
+        MainScope().launch {
+            val themePref = settingsRepository.themeStream.first()
+            ThemeHelper.applyTheme(themePref)
+        }
     }
 }
