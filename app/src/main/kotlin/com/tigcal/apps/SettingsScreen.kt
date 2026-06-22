@@ -37,6 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tigcal.apps.ui.theme.TigcalAppsTheme
+import com.tigcal.apps.ui.theme.foregroundColour
 
 @Composable
 fun SettingsScreen(
@@ -72,6 +73,7 @@ fun SettingsContent(
                 title = {
                     Text(
                         text = stringResource(id = R.string.settings_header),
+                        color = foregroundColour
                     )
                 },
                 navigationIcon = {
@@ -79,6 +81,7 @@ fun SettingsContent(
                         Icon(
                             painter = painterResource(id = R.drawable.ic_back),
                             contentDescription = stringResource(id = android.R.string.cancel),
+                            tint = foregroundColour
                         )
                     }
                 },

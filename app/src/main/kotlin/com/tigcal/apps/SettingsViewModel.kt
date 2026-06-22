@@ -7,7 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.tigcal.apps.data.SettingsRepository
-import com.tigcal.apps.util.ThemeHelper
+import com.tigcal.apps.ui.theme.TigcalAppsTheme
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -19,17 +19,15 @@ class SettingsViewModel(
 ) : ViewModel() {
 
     val themeState: StateFlow<String> = settingsRepository.themeStream
-        .map { it ?: "default" }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = "default"
+            initialValue = TigcalAppsTheme.DEFAULT_THEME
         )
 
     fun setTheme(theme: String) {
         viewModelScope.launch {
             settingsRepository.setTheme(theme)
-//            ThemeHelper.applyTheme(theme) //TODO check if sill needed
         }
     }
 

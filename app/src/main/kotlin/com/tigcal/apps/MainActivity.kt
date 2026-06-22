@@ -30,7 +30,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            TigcalAppsTheme {
+            val settingsViewModel: SettingsViewModel = viewModel(
+                factory = SettingsViewModel.Factory
+            )
+            val themePreference by settingsViewModel.themeState.collectAsStateWithLifecycle()
+
+            TigcalAppsTheme(themePreference = themePreference) {
                 var showAboutDialog by remember { mutableStateOf(false) }
 
                 MainScreen(
