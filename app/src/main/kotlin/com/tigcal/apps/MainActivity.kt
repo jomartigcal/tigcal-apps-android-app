@@ -5,24 +5,39 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
 import com.tigcal.apps.ui.AboutDialog
 import com.tigcal.apps.ui.theme.TigcalAppsTheme
+import kotlinx.serialization.Serializable
 
-class MainActivity : AppCompatActivity() {
+@Serializable
+sealed interface Route : NavKey {
+    @Serializable
+    data object Main : Route
+
+    @Serializable
+    data object Settings : Route
+}
+
+class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -36,26 +51,38 @@ class MainActivity : AppCompatActivity() {
             val themePreference by settingsViewModel.themeState.collectAsStateWithLifecycle()
 
             TigcalAppsTheme(themePreference = themePreference) {
-                var showAboutDialog by remember { mutableStateOf(false) }
+                val backStack = rememberNavBackStack(Route.Main)
 
-                MainScreen(
-                    onOpenClick = { app -> openApp(app) },
-                    onShareClick = { app -> shareApp(app) },
-                    onAboutClick = { showAboutDialog = true },
-                    onSettingsClick = {
-                        startActivity(Intent(this, SettingsActivity::class.java))
-                    },
-                    onFeedbackClick = { sendFeedback() },
-                    onAppClick = { app -> openAppLink(app) }
+                NavDisplay(
+                    backStack = backStack,
+                    onBack = { backStack.removeLastOrNull() },
+                    entryProvider = entryProvider {
+                        entry<Route.Main> {
+                            var showAboutDialog by remember { mutableStateOf(false) }
+
+                            MainScreen(
+                                onOpenClick = { app -> openApp(app) },
+                                onShareClick = { app -> shareApp(app) },
+                                onAboutClick = { showAboutDialog = true },
+                                onSettingsClick = { backStack.add(Route.Settings) },
+                                onFeedbackClick = { sendFeedback() },
+                                onAppClick = { app -> openAppLink(app) }
+                            )
+
+                            if (showAboutDialog) {
+                                AboutDialog(onDismiss = { showAboutDialog = false })
+                            }
+                        }
+                        entry<Route.Settings> {
+                            SettingsScreen(
+                                onBackClick = { backStack.removeLastOrNull() }
+                            )
+                        }
+                    }
                 )
-
-                if (showAboutDialog) {
-                    AboutDialog(onDismiss = { showAboutDialog = false })
-                }
             }
         }
     }
-
 
     private fun openApp(app: App) {
         val intent = packageManager.getLaunchIntentForPackage(app.packageName)
@@ -106,7 +133,10 @@ class MainActivity : AppCompatActivity() {
         val intent = Intent(Intent.ACTION_SENDTO)
         intent.data = "mailto:".toUri()
         intent.putExtra(Intent.EXTRA_EMAIL, arrayOf("dev@tigcal.com"))
-        intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.send_feedback_subject, getString(R.string.app_name)))
+        intent.putExtra(
+            Intent.EXTRA_SUBJECT,
+            getString(R.string.send_feedback_subject, getString(R.string.app_name))
+        )
         intent.putExtra(Intent.EXTRA_TEXT, deviceInfo)
         startActivity(Intent.createChooser(intent, getString(R.string.send_feedback_header)))
     }
@@ -115,7 +145,7 @@ class MainActivity : AppCompatActivity() {
         return try {
             getPackageInfo().versionName.orEmpty()
         } catch (e: PackageManager.NameNotFoundException) {
-            Log.e(TAG, "package name not found")
+            Log.e(TAG, "package name not found: ${e.message}")
             ""
         }
     }
