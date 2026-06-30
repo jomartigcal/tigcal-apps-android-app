@@ -4,7 +4,12 @@ import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -13,6 +18,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
@@ -34,7 +40,9 @@ fun AppListItem(
     onClick: () -> Unit
 ) {
     ListItem(
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = Modifier
+            .height(IntrinsicSize.Min)
+            .clickable(onClick = onClick),
         headlineContent = { Text(text = app.name.orEmpty(), fontWeight = FontWeight.Bold) },
         supportingContent = {
             if (app.link.isNotEmpty()) {
@@ -46,30 +54,37 @@ fun AppListItem(
                 )
             }
         },
-
         leadingContent = {
-            if (app.icon != 0) {
-                Image(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .border(
-                            width = 2.dp,
-                            color = MaterialTheme.colorScheme.primary,
-                            shape = CircleShape
-                        ),
-                    painter = painterResource(app.icon),
-                    contentDescription = app.name,
-                )
+            Column(
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxHeight()
+            ) {
+                if (app.icon != 0) {
+                    Image(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .border(
+                                width = 2.dp,
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = CircleShape
+                            ),
+                        painter = painterResource(app.icon),
+                        contentDescription = null,
+                    )
+                }
             }
+
         },
         trailingContent = {
-            Row {
+            Row(
+                modifier = Modifier.fillMaxHeight(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 if (app.isAndroid) {
                     IconButton(onClick = onOpenApp) {
                         Icon(
                             painter = painterResource(if (app.isInstalled) R.drawable.ic_open else R.drawable.ic_install),
-                            tint = MaterialTheme.colorScheme.primary,
                             contentDescription = stringResource(if (app.isInstalled) R.string.action_open else R.string.action_install)
                         )
                     }
@@ -78,13 +93,12 @@ fun AppListItem(
                     IconButton(onClick = onShareApp) {
                         Icon(
                             painter = painterResource(R.drawable.ic_share),
-                            tint = MaterialTheme.colorScheme.primary,
                             contentDescription = stringResource(R.string.action_share)
                         )
                     }
                 }
             }
-        }
+        },
     )
 }
 

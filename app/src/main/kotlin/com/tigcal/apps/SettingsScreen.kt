@@ -14,6 +14,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -32,12 +33,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tigcal.apps.ui.theme.TigcalAppsTheme
-import com.tigcal.apps.ui.theme.foregroundColour
 
 @Composable
 fun SettingsScreen(
@@ -71,17 +71,13 @@ fun SettingsContent(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text = stringResource(id = R.string.settings_header),
-                        color = foregroundColour
-                    )
+                    Text(text = stringResource(id = R.string.settings_header))
                 },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_back),
-                            contentDescription = stringResource(id = android.R.string.cancel),
-                            tint = foregroundColour
+                            contentDescription = stringResource(id = android.R.string.cancel)
                         )
                     }
                 },
@@ -148,37 +144,30 @@ private fun SettingsHeader(title: String) {
 @Composable
 private fun SettingsItem(
     title: String,
-    summary: String? = null,
+    summary: String,
     icon: (@Composable () -> Unit)? = null,
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (icon != null) {
-            icon()
-            androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(start = 16.dp))
-        }
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
+    ListItem(
+        modifier = Modifier.clickable(
+            onClick = onClick,
+            role = Role.Button
+        ),
+        headlineContent = {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium
             )
-            if (summary != null) {
-                Text(
-                    text = summary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
+        },
+        supportingContent =  {
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        },
+        leadingContent = icon
+    )
 }
 
 @Composable
@@ -227,7 +216,7 @@ private fun ThemeSelectionDialog(
     )
 }
 
-@Preview(showBackground = true)
+@PreviewLightDark
 @Composable
 private fun SettingsScreenPreview() {
     TigcalAppsTheme {

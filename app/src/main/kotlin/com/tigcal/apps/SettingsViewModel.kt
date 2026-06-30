@@ -35,9 +35,7 @@ class SettingsViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val application = (this[APPLICATION_KEY] as TigcalApplication)
-                SettingsViewModel(
-                    settingsRepository = SettingsRepository(application)
-                )
+                SettingsViewModel(settingsRepository = application.settingsRepository)
             }
         }
     }

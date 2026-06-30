@@ -1,20 +1,16 @@
 package com.tigcal.apps
 
 import android.app.Application
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStore
 import com.tigcal.apps.data.SettingsRepository
-import com.tigcal.apps.util.ThemeHelper
-import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
+
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
 class TigcalApplication : Application() {
-
-    override fun onCreate() {
-        super.onCreate()
-        val settingsRepository = SettingsRepository(this)
-        MainScope().launch {
-            val themePref = settingsRepository.themeStream.first()
-            ThemeHelper.applyTheme(themePref)
-        }
+    val settingsRepository by lazy {
+        SettingsRepository(dataStore)
     }
 }

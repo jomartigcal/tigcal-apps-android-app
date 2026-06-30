@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tigcal.apps.ui.AppListItem
-import com.tigcal.apps.ui.theme.foregroundColour
 
 enum class MainScreenItems(
     @StringRes val labelResource: Int,
@@ -98,18 +97,18 @@ fun MainScreen(
             topBar = {
                 TopAppBar(
                     title = {
-                        Text(
-                            text = stringResource(selectedItem.labelResource),
-                            color = foregroundColour
-                        )
+                        Text(text = stringResource(selectedItem.labelResource))
                     },
-                    colors = topAppBarColors(MaterialTheme.colorScheme.primary),
+                    colors = topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                        actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
                     actions = {
                         IconButton(onClick = { menuExpanded = menuExpanded.not() }) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_more),
-                                contentDescription = stringResource(id = R.string.menu_more),
-                                tint = foregroundColour
+                                contentDescription = stringResource(id = R.string.menu_more)
                             )
                         }
                         DropdownMenu(
