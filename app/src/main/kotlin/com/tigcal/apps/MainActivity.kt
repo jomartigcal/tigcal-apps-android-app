@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
                         }
                         entry<Route.Settings> {
                             SettingsScreen(
-                                onBackClick = { backStack.removeLastOrNull() }
+                                onBack = { backStack.removeLastOrNull() }
                             )
                         }
                     }

@@ -2,6 +2,7 @@
     <string name="app_name">Tigcal Apps</string>
 
     <string name="menu_android">Android</string>
+    <string name="menu_back">Back</string>
     <string name="menu_more">More</string>
     <string name="menu_others">Other</string>
     <string name="menu_web">Web</string>

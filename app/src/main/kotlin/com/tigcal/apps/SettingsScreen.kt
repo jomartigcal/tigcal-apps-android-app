@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -42,13 +43,13 @@ import com.tigcal.apps.ui.theme.TigcalAppsTheme
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory),
-    onBackClick: () -> Unit
+    onBack: () -> Unit
 ) {
     val themeState by viewModel.themeState.collectAsStateWithLifecycle()
 
     SettingsContent(
         themeState = themeState,
-        onBackClick = onBackClick,
+        onBack = onBack,
         onThemeSelect = { viewModel.setTheme(it) }
     )
 }
@@ -57,7 +58,7 @@ fun SettingsScreen(
 @Composable
 fun SettingsContent(
     themeState: String,
-    onBackClick: () -> Unit,
+    onBack: () -> Unit,
     onThemeSelect: (String) -> Unit
 ) {
     var showThemeDialog by remember { mutableStateOf(false) }
@@ -66,26 +67,30 @@ fun SettingsContent(
     val themeValues = stringArrayResource(R.array.theme_values)
 
     val currentThemeLabel = themeEntries.getOrNull(themeValues.indexOf(themeState)) ?: themeState
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
                 title = {
                     Text(text = stringResource(id = R.string.settings_header))
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onClick = onBack) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_back),
-                            contentDescription = stringResource(id = android.R.string.cancel)
+                            contentDescription = stringResource(id = R.string.menu_back)
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
+                    scrolledContainerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary,
                     navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
-                )
+                ),
+                scrollBehavior = scrollBehavior,
             )
         }
     ) { padding ->
@@ -222,7 +227,7 @@ private fun SettingsScreenPreview() {
     TigcalAppsTheme {
         SettingsContent(
             themeState = "default",
-            onBackClick = {},
+            onBack = {},
             onThemeSelect = {}
         )
     }

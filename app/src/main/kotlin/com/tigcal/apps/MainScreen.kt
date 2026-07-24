@@ -19,7 +19,7 @@ import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
@@ -28,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -93,14 +94,17 @@ fun MainScreen(
         }
     ) {
         var menuExpanded by remember { mutableStateOf(false) }
+        val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
         Scaffold(
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
             topBar = {
                 TopAppBar(
                     title = {
                         Text(text = stringResource(selectedItem.labelResource))
                     },
-                    colors = topAppBarColors(
+                    colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.primary,
+                        scrolledContainerColor = MaterialTheme.colorScheme.primary,
                         titleContentColor = MaterialTheme.colorScheme.onPrimary,
                         actionIconContentColor = MaterialTheme.colorScheme.onPrimary
                     ),
@@ -122,7 +126,7 @@ fun MainScreen(
                                 leadingIcon = {
                                     Icon(
                                         painter = painterResource(id = R.drawable.ic_about),
-                                        contentDescription = stringResource(R.string.about_header)
+                                        contentDescription = null
                                     )
                                 },
                                 onClick = {
@@ -137,7 +141,7 @@ fun MainScreen(
                                 leadingIcon = {
                                     Icon(
                                         painter = painterResource(id = R.drawable.ic_settings),
-                                        contentDescription = stringResource(R.string.settings_header)
+                                        contentDescription = null
                                     )
                                 },
                                 onClick = {
@@ -153,7 +157,7 @@ fun MainScreen(
                                 leadingIcon = {
                                     Icon(
                                         painter = painterResource(id = R.drawable.ic_send_feedback),
-                                        contentDescription = stringResource(R.string.send_feedback_header)
+                                        contentDescription = null
                                     )
                                 },
                                 onClick = {
@@ -162,7 +166,8 @@ fun MainScreen(
                                 },
                             )
                         }
-                    }
+                    },
+                    scrollBehavior = scrollBehavior,
                 )
             }
         ) { padding ->
