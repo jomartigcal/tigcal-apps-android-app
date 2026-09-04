@@ -9,8 +9,8 @@ plugins {
 }
 
 val versionMajor = 0
-val versionMinor = 0
-val versionPatch = 4
+val versionMinor = 1
+val versionPatch = 0
 val versionBuild = 0
 
 android {
@@ -37,7 +37,7 @@ android {
     }
 
     sourceSets.getByName("main") {
-        java.srcDir("src/main/kotlin")
+        java.directories.add("src/main/kotlin")
     }
 
     compileOptions {
