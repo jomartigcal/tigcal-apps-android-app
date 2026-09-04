@@ -1,6 +1,10 @@
 Tigcal Apps
 ============================
 
+0.1.0
+    Replacing views with Jetpack Compose
+    Migrating the project to use version catalog (TOML) and Kotlin DSL (.kts)
+
 0.0.4
     Adding Custom Currency Converter in the list of Android apps
     Updating colour scheme and app launcher icon

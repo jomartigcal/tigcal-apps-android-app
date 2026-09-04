@@ -2,8 +2,10 @@
     <string name="app_name">Tigcal Apps</string>
 
     <string name="menu_android">Android</string>
-    <string name="menu_web">Web</string>
+    <string name="menu_back">Back</string>
+    <string name="menu_more">More</string>
     <string name="menu_others">Other</string>
+    <string name="menu_web">Web</string>
 
     <string name="apps_android">Android Apps</string>
     <string name="apps_web">Web Apps</string>
@@ -14,13 +16,15 @@
     <string name="action_share">Share</string>
 
     <string name="about_header">About</string>
-    <string name="about_description">Tigcal Apps and Projects \n\nPersonal Applications developed by <a href="https://jomar.tigcal.com">Jomar Tigcal</a>\n\n</string>
-    <string name="about_contact_info">For comments or suggestions, send an email at <a href="mailto:dev@tigcal.com">dev@tigcal.com</a>.\n\n</string>
+    <string name="about_description">Personal Applications developed by <a href="https://jomar.tigcal.com">Jomar Tigcal</a>\n</string>
+    <string name="about_contact_info">For comments or suggestions, send an email at %s.\n</string>
+    <string name="about_title">%s %s</string>
 
     <string name="send_feedback_header">Send Feedback</string>
     <string name="send_feedback_subject">Feedback: %s Android App</string>
 
     <string name="settings_header">Settings</string>
+    <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_choose">Choose theme</string>
     <string name="settings_theme_preference" translatable="false">theme_preference</string>

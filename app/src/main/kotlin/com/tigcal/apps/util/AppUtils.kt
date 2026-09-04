@@ -16,7 +16,7 @@ object AppUtils {
     private val TAG = AppUtils::class.java.simpleName
 
     fun getAndroidApps(context: Context): List<App> {
-        val androidApps = getApps(context, "android.json")
+        val androidApps = getApps(context, "android.json").toMutableList()
 
         var app = App(
                 isAndroid = true,
@@ -72,13 +72,13 @@ object AppUtils {
     fun getWebApps(context: Context) = getApps(context, "web.json")
             .sortedBy { it.name }
 
-    private fun getApps(context: Context, jsonFile: String): ArrayList<App> {
+    private fun getApps(context: Context, jsonFile: String): List<App> {
         return try {
             val parentObject = JSONObject(getAppsJson(context, jsonFile))
             parseApps(context, parentObject.optJSONArray("apps"))
         } catch (e: JSONException) {
             Log.e(TAG, "JSONException in getApps: " + e.localizedMessage)
-            ArrayList()
+            emptyList()
         }
     }
 
@@ -128,6 +128,7 @@ object AppUtils {
             }
             true
         } catch (e: PackageManager.NameNotFoundException) {
+            Log.e(TAG, "package name not found: $e")
             false
         }
     }

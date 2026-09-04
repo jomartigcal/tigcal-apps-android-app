@@ -3,7 +3,7 @@ package com.tigcal.apps.ui.theme
 import androidx.compose.ui.graphics.Color
 
 val primaryLight = Color(0xFF00BCD4)
-val onPrimaryLight = Color(0xFFFFFFFF)
+val onPrimaryLight = Color(0xFF212121)
 val primaryContainerLight = Color(0xFF00BCD4)
 val onPrimaryContainerLight = Color(0xFF004650)
 val secondaryLight = Color(0xFF005DAC)

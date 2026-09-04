@@ -13,6 +13,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.tigcal.apps.data.SettingsRepository
 
 private val lightScheme = lightColorScheme(
     primary = primaryLight,
@@ -92,7 +93,12 @@ private val darkScheme = darkColorScheme(
 
 @Composable
 fun TigcalAppsTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themePreference: String? = TigcalAppsTheme.DEFAULT_THEME,
+    darkTheme: Boolean = when (themePreference) {
+        TigcalAppsTheme.LIGHT_THEME -> false
+        TigcalAppsTheme.DARK_THEME -> true
+        else -> isSystemInDarkTheme()
+    },
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = false,
     content: @Composable() () -> Unit
@@ -107,12 +113,12 @@ fun TigcalAppsTheme(
         else -> lightScheme
     }
 
-
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
+            val insetsController = WindowCompat.getInsetsController(window, view)
+            insetsController.isAppearanceLightStatusBars = true
         }
     }
 
@@ -123,3 +129,8 @@ fun TigcalAppsTheme(
     )
 }
 
+object TigcalAppsTheme {
+    const val LIGHT_THEME = "light"
+    const val DARK_THEME = "dark"
+    const val DEFAULT_THEME = "default"
+}

@@ -1,15 +1,16 @@
 package com.tigcal.apps
 
-import androidx.multidex.MultiDexApplication
-import androidx.preference.PreferenceManager
-import com.tigcal.apps.util.ThemeHelper
+import android.app.Application
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStore
+import com.tigcal.apps.data.SettingsRepository
 
-class TigcalApplication : MultiDexApplication() {
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
-    override fun onCreate() {
-        super.onCreate()
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val themePref = prefs.getString(getString(R.string.settings_theme_preference), null)
-        ThemeHelper.applyTheme(themePref)
+class TigcalApplication : Application() {
+    val settingsRepository by lazy {
+        SettingsRepository(dataStore)
     }
 }
