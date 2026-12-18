@@ -28,6 +28,13 @@
       "description": "Official Google Assistant App for the Google Developers Group (GDG) Philippines community. You can ask it about the upcoming events and more information about GDG Philippines.",
       "link": "https://assistant.google.com/services/a/id/631a617c588e09c9",
       "isAndroid": false
+    },
+    {
+      "name": "Sweldong Pinoy iOS App",
+      "icon": "ic_app_sweldong_pinoy",
+      "description": "Sweldong Pinoy is an iOS app for Filipinos that allows them to compute their gross and net pays, withholding taxes, and contributions to SSS/GSIS, Philhealth and PAG-IBIG.",
+      "link": "https://apps.apple.com/app/sweldong-pinoy/id6823050139",
+      "isAndroid": false
     }
   ]
 }
